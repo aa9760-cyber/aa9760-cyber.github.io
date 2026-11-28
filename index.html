@@ -210,6 +210,7 @@
   }
   .agenda.urgent::before{background:var(--clay);}
   .agenda.wait::before{background:var(--blue);}
+  .agenda.done::before{background:var(--green);}
   .agenda-head{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
   .agenda-num{
     flex:0 0 22px;width:22px;height:22px;border-radius:8px;display:grid;place-items:center;
@@ -217,6 +218,7 @@
   }
   .agenda.urgent .agenda-num{background:var(--clay-soft);color:#A65B37;}
   .agenda.wait .agenda-num{background:var(--blue-soft);color:#40628F;}
+  .agenda.done .agenda-num{background:var(--green-soft);color:#3F7A4D;}
   .agenda h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-0.03em;flex:1;line-height:1.35;}
   .tag{
     font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;white-space:nowrap;
@@ -224,6 +226,7 @@
   }
   .tag.urgent{background:var(--clay-soft);color:#A65B37;}
   .tag.wait{background:var(--blue-soft);color:#40628F;}
+  .tag.done{background:var(--green-soft);color:#3F7A4D;}
   .agenda ul{margin:7px 0 0;padding:0;list-style:none;}
   .agenda li{
     position:relative;padding-left:13px;font-size:12.3px;color:var(--ink-2);line-height:1.6;margin-top:3px;
@@ -391,12 +394,13 @@
     <!-- ================= OFFICE MAP ================= -->
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
-        <h2>진영님, <em>5개 파트</em>가 가동 중이에요</h2>
-        <p>오늘은 서울역 턴오버 하나만 잘 넘기면 돼요. 나머지는 레몬이 조용히 챙기고 있습니다.</p>
+        <h2>진영님, <em>6개 파트</em>가 가동 중이에요</h2>
+        <p>오늘은 서울역 턴오버 하나만 잘 넘기면 돼요. 엔코스테이 2곳도 오늘부터 함께 보고 있습니다.</p>
         <div class="chips">
           <span class="chip green"><span class="pip blink"></span>실시간 가동</span>
           <span class="chip amber"><span class="pip"></span>15분 감시 중</span>
           <span class="chip blue"><span class="pip"></span>09:00 브리핑 완료</span>
+          <span class="chip green"><span class="pip"></span>엔코스테이 연동 완료</span>
         </div>
       </div>
 
@@ -436,7 +440,7 @@
       </div>
 
       <div class="card">
-        <div class="sec-title">📌 지금 가장 급한 일</div>
+        <div class="sec-title">📌 지금 챙기는 일</div>
         <div class="row">
           <div class="ico">🧺</div>
           <div class="body">
@@ -447,8 +451,8 @@
         <div class="row">
           <div class="ico">🏢</div>
           <div class="body">
-            <div class="k">엔코스테이·삼삼엠투 연동</div>
-            <div class="v">알림이 어디로 오는지(네이버 메일 / 앱·카톡)만 알려주시면 바로 연결 준비할게요.</div>
+            <div class="k">엔코스테이 2호점 첫 계약 지켜보는 중</div>
+            <div class="v">1호점은 O님 장기 입주 중(26.08.15~27.07.05), 2호점은 11/27 등록 완료 · 대기 계약 0건이에요. 문의가 들어오면 바로 알려드릴게요.</div>
           </div>
         </div>
       </div>
@@ -458,7 +462,7 @@
     <section class="panel" id="panel-meeting" role="tabpanel" aria-labelledby="tab-meeting">
       <div class="card hero">
         <h2>회의실 · 오늘의 핵심 안건 <em>3건</em></h2>
-        <p>2026. 11. 28. (토) · 결정이 필요한 순서대로 정리했어요.</p>
+        <p>2026. 11. 28. (토) · 오늘 처리한 것과 결정이 필요한 것을 순서대로 정리했어요.</p>
       </div>
 
       <div class="agenda urgent">
@@ -475,18 +479,19 @@
         <div class="foot">청소 마무리 전에 드라이기·타올부터 확인해 주세요</div>
       </div>
 
-      <div class="agenda wait">
+      <div class="agenda done">
         <div class="agenda-head">
           <span class="agenda-num">2</span>
-          <h3>엔코스테이·삼삼엠투 연동 안내</h3>
-          <span class="tag wait">대기</span>
+          <h3>엔코스테이 연동 완료 · 삼삼엠투는 보류</h3>
+          <span class="tag done">완료</span>
         </div>
         <ul>
-          <li>진영님이 함께 운영 중이라고 알려주신 <b>새 사업장 2곳</b></li>
-          <li>연결 방법: 알림 메일 계정 연결 또는 호스트 페이지 로그인</li>
-          <li>알림 경로 확인만 되면 입·퇴실·문의를 한 화면에서 묶어서 관리</li>
+          <li>엔코스테이 <b>호스트센터(host.enko.kr)</b>를 카카오 로그인으로 연결 — 스테이 <b>2곳</b> 확인</li>
+          <li><b>1호점</b> 서울역 인근 · 게스트 <b>O님 장기 입주 중</b> (26.08.15 ~ 27.07.05)</li>
+          <li><b>2호점</b> 11/27 신규 등록 완료 · 이번 주 조회 128회 · 대기 계약 0건</li>
+          <li>삼삼엠투는 오늘은 묶지 않고 <b>보류</b> — 필요해지면 이메일 로그인으로 연결</li>
         </ul>
-        <div class="foot">알림이 네이버 메일인지 앱·카톡인지만 알려주세요</div>
+        <div class="foot">계약·조회수 흐름은 비서현황 탭에서 같이 봐요</div>
       </div>
 
       <div class="agenda">
@@ -508,7 +513,7 @@
         <div class="row">
           <div class="ico">⏰</div>
           <div class="body">
-            <div class="k">결정이 미뤄지는 동안에도 감시는 계속돼요</div>
+            <div class="k">결정이 끝난 뒤에도 감시는 계속돼요</div>
             <div class="v">서울역 게스트 메시지는 15분마다 확인하고, 새 메시지가 오면 바로 알려드립니다.</div>
           </div>
         </div>
@@ -518,12 +523,12 @@
     <!-- ================= WORKROOM ================= -->
     <section class="panel" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
       <div class="card hero">
-        <h2>작업실 · 오늘 <em>5건</em> 처리했어요</h2>
-        <p>완료 2건 묶음 · 진행·대기 3건이 남아 있습니다.</p>
+        <h2>작업실 · 오늘 <em>6건</em> 처리했어요</h2>
+        <p>완료 3건 묶음 · 진행·대기 3건이 남아 있습니다.</p>
       </div>
 
       <div class="card">
-        <div class="sec-title">✅ 완료된 작업 <span class="cnt">2</span></div>
+        <div class="sec-title">✅ 완료된 작업 <span class="cnt">3</span></div>
 
         <div class="task done">
           <span class="mark">✓</span>
@@ -540,6 +545,15 @@
             <div class="t">카톡 31만 줄 Q&amp;A 정리 + 초보 FAQ 48문항 <span class="pill g">완료</span></div>
             <div class="d">'에어비앤비 호스트모임' 2026-07-28~11-27 대화 314,928줄 → 유효 메시지 247,689건·질문 34,680건 분석. 주제별 Q&amp;A, 날짜별 정리, FAQ 48문항(CSV), 공지용 요약 2,811자.</div>
             <div class="meta-line">개인정보(실명·연락처·계좌·주소) 마스킹 완료</div>
+          </div>
+        </div>
+
+        <div class="task done">
+          <span class="mark">✓</span>
+          <div>
+            <div class="t">엔코스테이 연동 완료 <span class="pill g">완료</span></div>
+            <div class="d">호스트센터(host.enko.kr) 카카오 로그인 연결 — 스테이 2곳 확인. 1호점 O님 장기 입주(26.08.15~27.07.05), 2호점 11/27 등록 완료 · 이번 주 조회 128회 · 대기 계약 0건.</div>
+            <div class="meta-line">2026-11-28 16:44 연결 · 삼삼엠투는 보류(추후 필요 시)</div>
           </div>
         </div>
       </div>
@@ -579,17 +593,18 @@
     <!-- ================= STATUS ================= -->
     <section class="panel" id="panel-status" role="tabpanel" aria-labelledby="tab-status">
       <div class="stat-grid">
-        <div class="stat"><div class="n">3</div><div class="l">운영 숙소</div></div>
-        <div class="stat"><div class="n">5</div><div class="l">가동 파트</div></div>
+        <div class="stat"><div class="n">5</div><div class="l">운영 숙소</div></div>
+        <div class="stat"><div class="n">6</div><div class="l">가동 파트</div></div>
         <div class="stat"><div class="n">15분</div><div class="l">감시 주기</div></div>
       </div>
 
       <div class="card hero">
         <h2>비서현황 · 파트별 가동률</h2>
-        <p>지금 이 순간 레몬이 어디까지 맡고 있는지 정리했어요.</p>
+        <p>지금 이 순간 레몬이 어디까지 맡고 있는지 정리했어요. 운영 숙소는 에어비앤비 3곳 + 엔코스테이 2곳입니다.</p>
         <div class="chips">
           <span class="chip green"><span class="pip blink"></span>가동 3</span>
-          <span class="chip amber"><span class="pip"></span>준비 1</span>
+          <span class="chip amber"><span class="pip"></span>진행 1</span>
+          <span class="chip blue"><span class="pip"></span>보류 1</span>
         </div>
       </div>
 
@@ -613,11 +628,22 @@
       </div>
 
       <div class="card">
-        <div class="sec-title">🏢 엔코스테이 · 삼삼엠투</div>
+        <div class="sec-title">🏢 엔코스테이 · 2개 스테이 (연동 완료)</div>
         <div class="part">
-          <div class="part-top"><span class="nm">연동 준비 중</span><span class="pc">25%</span></div>
-          <div class="bar b"><i style="width:25%"></i></div>
-          <div class="part-sub">운영 중이라는 사실은 확인했고, 알림 경로(네이버 메일 / 앱·카톡)를 기다리고 있어요. 연결되면 에어비앤비와 같이 입·퇴실·문의를 한 화면에서 봅니다.</div>
+          <div class="part-top"><span class="nm">1호점 · 입주 중</span><span class="pc">90%</span></div>
+          <div class="bar g"><i style="width:90%"></i></div>
+          <div class="part-sub">서울역 인근 · 게스트 O님 장기 입주 중 (26.08.15 ~ 27.07.05). 계약·정산은 호스트센터에서 돌아가고, 레몬은 계약 기간과 문의만 같이 봅니다.</div>
+        </div>
+        <div class="part">
+          <div class="part-top"><span class="nm">2호점 · 등록 완료</span><span class="pc">40%</span></div>
+          <div class="bar"><i style="width:40%"></i></div>
+          <div class="part-sub">11/27 신규 등록 완료 · 이번 주 조회 128회 · 찜 0 · 대기 계약 0건. 첫 문의가 들어오면 바로 알려드릴게요.</div>
+        </div>
+        <div class="divider"></div>
+        <div class="part">
+          <div class="part-top"><span class="nm">삼삼엠투</span><span class="pc">보류</span></div>
+          <div class="bar b"><i style="width:6%"></i></div>
+          <div class="part-sub">오늘은 묶지 않고 보류했어요. 필요해지면 이메일 로그인으로 연결하면 됩니다.</div>
         </div>
       </div>
 
@@ -738,11 +764,12 @@
       rows: [
         ["☀️", "정기 브리핑", "매일 09:00 아침 브리핑 + Gmail 전수 스캔"],
         ["🔔", "상시 감시", "서울역 게스트 메시지 15분마다 확인"],
-        ["📮", "연결 계정", "Gmail 계정 (읽기 전용 스캔)"],
-        ["🗂️", "오늘 처리", "호스트 후기 3건 등록 · E님 후기 문구 수정"],
+        ["📮", "연결 계정", "Gmail 계정 · 엔코스테이 호스트센터(host.enko.kr)"],
+        ["🏢", "새로 연결", "엔코스테이 스테이 2곳 — 1호점 입주 중 · 2호점 등록 완료"],
+        ["🗂️", "오늘 처리", "호스트 후기 3건 등록 · 엔코스테이 연동 완료"],
         ["🧾", "원칙", "돈·권한·명의가 걸린 일은 초안 → 진영님 확인 후 발송"]
       ],
-      note: "오늘 남은 결정은 두 가지예요. 서울역 드라이기·큰 타올 확인, 그리고 엔코스테이·삼삼엠투 알림 경로."
+      note: "오늘 남은 결정은 서울역 드라이기·큰 타올 확인 하나예요. 엔코스테이 2호점은 문의가 들어오는 대로 알려드릴게요."
     },
     meeting: {
       emoji: "🏛️",
@@ -750,13 +777,13 @@
       sub: "오늘의 핵심 안건 3건",
       status: "안건 3",
       statusTone: "busy",
-      lead: "2026. 11. 28. (토) 회의 안건입니다. 결정이 필요한 순서대로 놓았어요.",
+      lead: "2026. 11. 28. (토) 회의 안건입니다. 오늘 처리한 것과 남은 결정을 순서대로 놓았어요.",
       rows: [
         ["1", "서울역 턴오버", "11:00 A님 퇴실 → 16:00 I님 입실(3명). 드라이기·큰 타올 3장 확인 (오늘)"],
-        ["2", "엔코스테이·삼삼엠투", "연동 방법 안내 후 알림 경로 확인 대기"],
+        ["2", "엔코스테이", "연동 완료 · 1호점 장기 입주 중, 2호점 11/27 등록 (삼삼엠투 보류)"],
         ["3", "단톡방 초보 FAQ", "FAQ 48문항 준비 완료 → 구글 시트 생성 대기"]
       ],
-      note: "안건 2·3은 진영님 한마디면 바로 진행돼요. '회의실' 탭에서 자세히 볼 수 있습니다."
+      note: "안건 2는 오늘 마무리했고, 3은 드라이브 연결만 남았어요. '회의실' 탭에서 자세히 볼 수 있습니다."
     },
     airbnb: {
       emoji: "🏠",
@@ -777,17 +804,18 @@
     encos: {
       emoji: "🏢",
       title: "엔코스테이 · 삼삼엠투",
-      sub: "연동 준비 중",
-      status: "준비 중",
-      statusTone: "wait",
-      lead: "진영님이 함께 운영하고 계신 새 사업장 2곳이에요. 에어비앤비처럼 한 화면에서 챙길 수 있게 준비하고 있습니다.",
+      sub: "엔코스테이 연동 완료 · 삼삼엠투 보류",
+      status: "연동 완료",
+      statusTone: "ok",
+      lead: "엔코스테이 호스트센터(host.enko.kr)를 카카오 로그인으로 연결했어요. 스테이 2곳의 계약과 이번 주 반응을 바로 볼 수 있고, 삼삼엠투는 오늘은 묶지 않고 보류했어요.",
       rows: [
-        ["❓", "지금", "알림이 어디로 오는지 확인 전 (네이버 메일 / 앱·카톡)"],
-        ["🔗", "연결 방법", "알림 메일 계정 연결 또는 호스트 페이지 로그인"],
-        ["📅", "연결되면", "입·퇴실 일정과 게스트 문의를 에어비앤비와 같이 묶어서 관리"],
-        ["📝", "필요한 것", "알림 경로 한 가지와, 계정 접근 방법"]
+        ["🏡", "1호점", "서울역 인근 · 게스트 O님 장기 입주 중 (26.08.15 ~ 27.07.05)"],
+        ["🆕", "2호점", "11/27 신규 등록 완료 · 대기 계약 0건"],
+        ["👀", "이번 주 반응", "조회수 128회 · 찜 0 · 계약 확정 0 (매주 월요일 초기화)"],
+        ["🔗", "연결", "호스트센터 카카오 로그인 · 운영 중인 스테이 2곳"],
+        ["⏸️", "삼삼엠투", "지금은 보류 · 필요해지면 이메일 로그인으로 연결"]
       ],
-      note: "알림이 네이버 메일로 오는지, 앱·카톡으로만 오는지 알려주시면 그에 맞춰 연결을 준비할게요."
+      note: "급한 알림은 지금처럼 카톡으로 그대로 받으시고, 계약·조회수 흐름은 이 화면에서 같이 볼게요."
     },
     chat: {
       emoji: "💬",
